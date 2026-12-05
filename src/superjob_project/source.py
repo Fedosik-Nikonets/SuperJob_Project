@@ -1,3 +1,4 @@
+import json
 import time
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -16,6 +17,16 @@ class Vacancy:
     salary_from: int | None
     salary_to: int | None
     published: int
+
+    currency: str | None = None
+    experience_id: int | None = None
+    catalogues: str | None = None
+    client_id: int | None = None
+    firm_name: str | None = None
+    work: str | None = None
+    candidat: str | None = None
+    compensation: str | None = None
+    raw_json: str | None = None
 
 
 class VacancySource(Protocol):
@@ -66,13 +77,47 @@ class SuperJobSource:
         return result
 
     def _parse(self, raw: dict[str, Any]) -> Vacancy:
+        salary_from = raw["payment_from"]
+        if salary_from == 0:
+            salary_from = None
+
+        salary_to = raw["payment_to"]
+        if salary_to == 0:
+            salary_to = None
+
+        experience = raw.get("experience")
+        experience_id: int | None = None
+        if isinstance(experience, dict):
+            experience_id = experience.get("id")
+
+        client_id = raw.get("id_client")
+        if client_id is None:
+            client = raw.get("client")
+            if isinstance(client, dict):
+                client_id = client.get("id")
+
+        catalogues = raw.get("catalogues")
+        if isinstance(catalogues, list):
+            catalogues_json = json.dumps(catalogues, ensure_ascii=False)
+        else:
+            catalogues_json = None
+
         return Vacancy(
             source=self.name,
             id=raw["id"],
             title=raw["profession"],
-            salary_from=raw["payment_from"] or None,  # в API ноль означает «не указано»
-            salary_to=raw["payment_to"] or None,
+            salary_from=salary_from,
+            salary_to=salary_to,
             published=raw["date_published"],
+            currency=raw.get("currency"),
+            experience_id=experience_id,
+            catalogues=catalogues_json,
+            client_id=client_id,
+            firm_name=raw.get("firm_name"),
+            work=raw.get("work"),
+            candidat=raw.get("candidat"),
+            compensation=raw.get("compensation"),
+            raw_json=json.dumps(raw, ensure_ascii=False),
         )
 
     def fetch(self, t_from: int, t_to: int) -> Iterator[Vacancy]:
