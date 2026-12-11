@@ -20,9 +20,7 @@ def time_holdout(df: pd.DataFrame, days: int = 14) -> tuple[pd.Index, pd.Index, 
     return df.index[~test_mask], df.index[test_mask], cutoff
 
 
-def group_folds(
-    df: pd.DataFrame, n_splits: int = 5
-) -> Iterator[tuple[np.ndarray, np.ndarray]]:
+def group_folds(df: pd.DataFrame, n_splits: int = 5) -> Iterator[tuple[np.ndarray, np.ndarray]]:
     """Фолды GroupKFold: позиции строк train и valid."""
     groups = make_groups(df)
     yield from GroupKFold(n_splits=n_splits).split(df, groups=groups)

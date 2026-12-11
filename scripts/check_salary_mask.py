@@ -1,4 +1,5 @@
 """Этап 2.3: где срабатывает очистка зарплаты и что именно она вырезает."""
+
 import random
 import sqlite3
 from pathlib import Path
@@ -23,7 +24,9 @@ for vacancy_id, title, candidat in rows:
     hit_any += in_title or bool(found)
     for m in found:
         left = max(0, m.start() - 40)
-        context = f"{description[left:m.start()]}[[{m.group()}]]{description[m.end():m.end() + 20]}"
+        context = (
+            f"{description[left : m.start()]}[[{m.group()}]]{description[m.end() : m.end() + 20]}"
+        )
         matches.append((vacancy_id, context))
 
 print(f"Вакансий всего: {len(rows)}, с текстом: {with_text}")

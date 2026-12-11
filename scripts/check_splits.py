@@ -1,4 +1,5 @@
 """Этапы 2.4–2.5: группы для GroupKFold и временной holdout, проверка пересечений."""
+
 import sqlite3
 from pathlib import Path
 

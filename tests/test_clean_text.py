@@ -41,22 +41,28 @@ def test_strip_salary_allows_missing_text():
     assert strip_salary(None) == ""
 
 
-@pytest.mark.parametrize("text", [
-    "5 лет опыта",
-    "Опыт от 3 до 5 лет",
-    "В 2025 году запустили продукт",
-    "Выплата зарплаты 2 раза в месяц",
-    "Офис в 5 минутах от метро",
-])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "5 лет опыта",
+        "Опыт от 3 до 5 лет",
+        "В 2025 году запустили продукт",
+        "Выплата зарплаты 2 раза в месяц",
+        "Офис в 5 минутах от метро",
+    ],
+)
 def test_strip_salary_keeps_experience_years_and_counts(text):
     assert strip_salary(text) == text
 
 
-@pytest.mark.parametrize(("text", "expected"), [
-    ("Компенсация спорта на 57 000 р. в год", "Компенсация спорта на <SALARY> в год"),
-    ("Вилка: $72 589 – $96 785", "Вилка: <SALARY>"),
-    ("Зарплата на старте 120-200 тыс. руб./мес.", "Зарплата на старте <SALARY>/мес."),
-])
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Компенсация спорта на 57 000 р. в год", "Компенсация спорта на <SALARY> в год"),
+        ("Вилка: $72 589 – $96 785", "Вилка: <SALARY>"),
+        ("Зарплата на старте 120-200 тыс. руб./мес.", "Зарплата на старте <SALARY>/мес."),
+    ],
+)
 def test_strip_salary_masks_other_writings(text, expected):
     assert strip_salary(text) == expected
 

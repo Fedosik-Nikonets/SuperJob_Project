@@ -4,18 +4,20 @@ from superjob_project.split import group_folds, make_groups, time_holdout
 
 
 def make_df() -> pd.DataFrame:
-    return pd.DataFrame({
-        "id": [1, 2, 3, 4, 5, 6],
-        "client_id": [10, 10, None, 0, 20, 30],
-        "date_published": [
-            "2026-11-01T10:00:00+00:00",
-            "2026-11-05T10:00:00+00:00",
-            "2026-11-10T10:00:00+00:00",
-            "2026-11-20T10:00:00+00:00",
-            "2026-11-25T10:00:00+00:00",
-            "2026-11-28T23:00:00+00:00",
-        ],
-    })
+    return pd.DataFrame(
+        {
+            "id": [1, 2, 3, 4, 5, 6],
+            "client_id": [10, 10, None, 0, 20, 30],
+            "date_published": [
+                "2026-11-01T10:00:00+00:00",
+                "2026-11-05T10:00:00+00:00",
+                "2026-11-10T10:00:00+00:00",
+                "2026-11-20T10:00:00+00:00",
+                "2026-11-25T10:00:00+00:00",
+                "2026-11-28T23:00:00+00:00",
+            ],
+        }
+    )
 
 
 def test_anonymous_vacancies_get_own_groups():
